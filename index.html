@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guvohnoma Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Ma'lumotlarni kiriting</h2>
+        <input type="text" id="regNumber" placeholder="Hisobga qo'yish raqami (masalan: 891130)">
+        <input type="text" id="fullName" placeholder="F.I.SH. (Ijara beruvchi)">
+        <input type="text" id="address" placeholder="Ko'chmas mulk manzili">
+        <input type="text" id="price" placeholder="Ijara to'lovi (so'mda)">
+        <button onclick="generatePDF()">PDF Yuklab olish</button>
+    </div>
+
+    <div id="certificate" class="certificate-box">
+        <div class="header">
+            <img src="https://soliq.uz/images/logo.png" alt="Logo" class="logo">
+            <p>O'ZBEKISTON RESPUBLIKASI SOLIQ QO'MITASI</p>
+            <h3>GUVOHNOMA</h3>
+            <p class="reg-no">Hisobga qo'yish raqami № <span id="pdf-reg-no">891130</span></p>
+        </div>
+
+        <div class="content">
+            <table class="info-table">
+                <tr>
+                    <td><strong>Ijara beruvchi:</strong></td>
+                    <td id="pdf-name">QUVONDIQOV OYBEK</td>
+                </tr>
+                <tr>
+                    <td><strong>Mulk manzili:</strong></td>
+                    <td id="pdf-address">Toshkent shahri, Chilonzor tumani...</td>
+                </tr>
+                <tr>
+                    <td><strong>Ijara summasi:</strong></td>
+                    <td id="pdf-price">5 000 000 so'm</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="footer">
+            <div id="qrcode"></div>
+            <p class="qr-text">Ma'lumotlarning haqiqiyligini QR-kod orqali tekshiring.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
